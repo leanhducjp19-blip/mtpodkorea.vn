@@ -1,0 +1,31 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Caches, logs & OS files
+.vite/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local helper & raw source archives (not needed for GitHub/Cloudflare Pages)
+start-website.bat
+_archive_unused/
+*.zip
+video pod.mov
+SUPER-ICE-Full-11-anh/
+DADDYS-JUICE-25-ANH/
+anh nen2.png
+anhnen.png
+anhnen3.jpg
+anhnen4.jpg
