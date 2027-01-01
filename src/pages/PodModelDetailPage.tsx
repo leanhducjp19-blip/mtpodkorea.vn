@@ -14,22 +14,10 @@ function isValidSpecValue(value?: string): value is string {
   return Boolean(normalized) && normalized !== 'đang cập nhật' && normalized !== 'chưa cập nhật';
 }
 
-function extractColorVariants(description?: string): string[] {
-  if (!description) return [];
-  const colonIdx = description.indexOf(':');
-  if (colonIdx < 0) return [];
-  const raw = description.slice(colonIdx + 1).replace(/\.$/, '').trim();
-  if (!raw || raw.length > 260) return [];
-  return raw
-    .split(',')
-    .map((item) => item.trim())
-    .filter((item) => item.length > 1 && item.length <= 42);
-}
-
 /**
  * Trang chi tiết POD — Luxury Minimalism dành riêng cho THIẾT BỊ:
  * - Không hiển thị tên file gốc, tên thư mục, mã nội bộ hay trường "Đang cập nhật".
- * - Chỉ hiển thị thông tin thiết bị xác thực từ catalog (thương hiệu, dòng, công suất, công nghệ, màu sắc).
+ * - Chỉ hiển thị thông tin thiết bị xác thực từ catalog (thương hiệu, dòng, công suất, công nghệ).
  */
 export function PodModelDetailPage() {
   const { brandSlug, modelSlug } = useParams<{ brandSlug: string; modelSlug: string }>();
@@ -141,8 +129,6 @@ export function PodModelDetailPage() {
   if (isValidSpecValue(archiveBrand?.weight)) {
     deviceSpecs.push({ label: 'Trọng lượng', value: archiveBrand!.weight });
   }
-
-  const colorVariants = extractColorVariants(archiveBrand?.description);
 
   const prevModel = modelIndex > 0 ? brand.models[modelIndex - 1] : undefined;
   const nextModel =
@@ -321,25 +307,6 @@ export function PodModelDetailPage() {
                 ))}
               </dl>
             </div>
-
-            {/* Verified Color Editions */}
-            {colorVariants.length > 0 && (
-              <div className="mt-8">
-                <h2 className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#8E8E93]">
-                  Các phiên bản màu
-                </h2>
-                <div className="mt-3.5 flex flex-wrap gap-2">
-                  {colorVariants.map((color) => (
-                    <span
-                      key={color}
-                      className="border border-[#242428] bg-[#0A0A0C] px-3 py-1.5 text-[12px] font-light text-[#D4D4D8]"
-                    >
-                      {color}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* Minimal Prev / Next & Back Controls */}
             <div className="mt-10 space-y-3">
