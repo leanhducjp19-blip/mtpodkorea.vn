@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Globe, MapPin, MessageCircle, Phone, User } from 'lucide-react';
 import { BrandLogo } from '../ui/BrandLogo';
+import { scrollToTopSmooth } from '../../utils/scroll';
 
 export function Footer() {
   const navigate = useNavigate();
@@ -37,13 +38,20 @@ export function Footer() {
     }
   };
 
+  const handleHomeNavigation = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === '/' && !location.search && !location.hash) {
+      e.preventDefault();
+      scrollToTopSmooth(400);
+    }
+  };
+
   return (
     <footer className="border-t border-[#292929] bg-[#050505] pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-14 text-white sm:pt-20">
       <div className="editorial-container">
         <div className="grid gap-12 pb-14 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link to="/" aria-label="MT POD KOREA">
+            <Link to="/" onClick={handleHomeNavigation} aria-label="MT POD KOREA">
               <BrandLogo size="md" />
             </Link>
             <p className="mt-6 text-[14px] tracking-[0.04em] text-[#A0A0A0]">
@@ -61,6 +69,7 @@ export function Footer() {
                 <li>
                   <Link
                     to="/"
+                    onClick={handleHomeNavigation}
                     className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
                   >
                     Trang chủ

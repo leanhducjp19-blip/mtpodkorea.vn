@@ -30,7 +30,6 @@ export function JuiceFlavorDetailPage() {
   useEffect(() => {
     setActiveImageIdx(0);
     setLightboxOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [brandSlug, flavorSlug]);
 
   useDocumentTitle(

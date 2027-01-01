@@ -22,7 +22,6 @@ export function PodBrandPage() {
   useEffect(() => {
     setQuery('');
     setPosterOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [brandSlug]);
 
   useEffect(() => {

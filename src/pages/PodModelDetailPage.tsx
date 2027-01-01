@@ -48,7 +48,6 @@ export function PodModelDetailPage() {
 
   useEffect(() => {
     setLightboxOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [brandSlug, modelSlug]);
 
   // Keep the active thumbnail centered/visible inside the horizontal strip without scrolling the window

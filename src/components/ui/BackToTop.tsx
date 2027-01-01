@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { scrollToTopSmooth } from '../../utils/scroll';
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -16,7 +17,7 @@ export function BackToTop() {
       {visible && (
         <motion.button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollToTopSmooth(400)}
           aria-label="Cuộn lên đầu trang"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

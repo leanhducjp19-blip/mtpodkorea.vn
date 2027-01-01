@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLogo } from '../ui/BrandLogo';
 import { useSearchActions } from '../../context/ContentContext';
+import { scrollToTopSmooth } from '../../utils/scroll';
 
 interface DropdownLink {
   label: string;
@@ -127,6 +128,16 @@ export function Header() {
     return false;
   };
 
+  // Đảm bảo bấm Logo hoặc "Trang chủ" luôn đóng menu và cuộn mượt về đầu trang nếu đang ở "/"
+  const handleHomeNavigation = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+    if (location.pathname === '/' && !location.search && !location.hash) {
+      e.preventDefault();
+      scrollToTopSmooth(400);
+    }
+  };
+
   return (
     <>
       <header
@@ -143,6 +154,7 @@ export function Header() {
           {/* Left: Circular Logo + Brand Name */}
           <Link
             to="/"
+            onClick={handleHomeNavigation}
             aria-label="MT POD KOREA Trang chủ"
             className="min-w-0 shrink-0 transition-opacity hover:opacity-90"
           >
@@ -163,6 +175,7 @@ export function Header() {
                       key={item.key}
                       to={item.to}
                       end={item.end}
+                      onClick={item.key === 'home' ? handleHomeNavigation : undefined}
                       className={`relative whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-200 ${
                         active ? 'text-white' : 'text-white hover:text-[#BDBDBD]'
                       }`}
@@ -342,7 +355,11 @@ export function Header() {
                       <NavLink
                         to={item.to}
                         end={item.end}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={
+                          item.key === 'home'
+                            ? handleHomeNavigation
+                            : () => setMobileOpen(false)
+                        }
                         className="flex min-h-[54px] items-center justify-between py-4 text-[15px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#BDBDBD] active:bg-white/[0.04]"
                       >
                         <span>{item.label}</span>

@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
@@ -11,15 +12,23 @@ import { PodBrandPage } from './pages/PodBrandPage';
 import { PodModelDetailPage } from './pages/PodModelDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { scrollToTopInstant } from './utils/scroll';
 
 export function App() {
   const location = useLocation();
+
+  // Single centralized scroll-to-top trigger fired right after exit transition finishes
+  const handleExitComplete = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      scrollToTopInstant();
+    });
+  }, []);
 
   return (
     <>
       <StudioLoader />
       <Layout>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 6 }}

@@ -401,87 +401,146 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION 04 — GIỚI THIỆU THƯƠNG HIỆU */}
+      {/* 5. SECTION 06 — EVENT TẾT 2027 */}
       <section
-        id="gioi-thieu-thuong-hieu"
+        id="uu-dai"
         className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
       >
-        <div className="editorial-container grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <div className="lg:col-span-7">
-            <Reveal>
+        <div className="editorial-container">
+          <Reveal>
+            <div className="mb-10 max-w-2xl">
               <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
-                <span className="tabular-nums text-white/60">04</span>
-                <span className="h-px w-6 bg-[#292929]" />
-                <span>GIỚI THIỆU THƯƠNG HIỆU</span>
+                <span className="tabular-nums text-[#E5B869]/80">06</span>
+                <span className="h-px w-6 bg-[#E5B869]/35" />
+                <span>SỰ KIỆN ĐẶC BIỆT • TẾT 2027</span>
               </div>
-              <h2 className="text-3xl font-light leading-[1.16] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px]">
-                Chất lượng tạo uy tín. Tận tâm giữ trọn niềm tin.
+              <h2 className="text-3xl font-light leading-[1.15] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px]">
+                Tri ân khách hàng.
               </h2>
+            </div>
 
-              <p className="mt-5 inline-flex items-center gap-3 border-b border-[#292929] pb-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#A0A0A0]">
-                <span className="text-white">MT POD KOREA</span>
-                <span className="text-[#292929]">|</span> 
-                <span className="tabular-nums">EST. 2023</span>
-              </p>
+            <div className="relative overflow-hidden border border-[#E5B869]/30 bg-[#000000] shadow-[0_24px_80px_rgba(0,0,0,0.65)] lg:aspect-[1645/956]">
+              {/* Exact user-provided Tet 2027 frame rendered uncropped on both desktop and mobile */}
+              <img
+                src="./images/tet-2027-frame.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full select-none object-cover object-top lg:inset-0 lg:h-full lg:object-center"
+              />
+              {/* Subtle dark radial overlay to keep center text crisp while preserving all 4 corner decorations */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 52% 72% at 50% 50%, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.04) 100%)',
+                }}
+              />
+              {/* Smooth bottom fade into pure black on mobile so the image edge never looks hard */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-[48vw] h-16 bg-gradient-to-b from-transparent to-[#000000] lg:hidden"
+              />
 
-              <div className="mt-7 space-y-4 text-[14.5px] leading-[1.78] text-[#A0A0A0] sm:text-[15.5px]">
-                <p>
-                  Có mặt tại Hàn Quốc từ năm 2023, MT POD KOREA luôn mong muốn mang đến cho cộng
-                  đồng người Việt tại Hàn những trải nghiệm dịch vụ tốt nhất.
-                </p>
-                <p>
-                  Chúng tôi luôn chú trọng sự đa dạng về mẫu mã, chất lượng sản phẩm và chính sách
-                  chăm sóc khách hàng.
-                </p>
-                <p>
-                  Bên mình luôn kiểm tra kỹ sản phẩm trước khi gửi, hỗ trợ khách hàng nhiệt tình và
-                  áp dụng chính sách bảo hành 1 đổi 1 đối với các lỗi thuộc phạm vi bảo hành.
-                </p>
-                <p>
-                  Dù là khách hàng mới hay khách hàng đã đồng hành lâu năm, bên mình luôn dành sự
-                  quan tâm và hỗ trợ tận tình, kể cả sau khi mua hàng.
-                </p>
-                <p>
-                  Nếu có bất kỳ thắc mắc hay vấn đề gì, mọi người cứ thoải mái trao đổi với bên mình
-                  nhé. MT POD KOREA luôn sẵn sàng lắng nghe, tiếp thu ý kiến và hoàn thiện dịch vụ
-                  hơn mỗi ngày!
-                </p>
-              </div>
+              <div className="relative z-10 flex h-full items-center justify-center px-3.5 pb-8 pt-[38vw] sm:px-14 sm:pb-10 sm:pt-44 lg:px-44 lg:py-8">
+                <div className="mx-auto flex w-full max-w-[580px] flex-col items-center text-center font-tet-sans">
+                  <p className="font-tet-serif text-[26px] font-medium uppercase tracking-[0.12em] text-[#F5D08A] drop-shadow-[0_2px_18px_rgba(229,184,105,0.3)] sm:text-4xl sm:tracking-[0.16em] lg:text-[42px] lg:leading-[1.1]">
+                    EVENT TẾT 2027
+                  </p>
 
-              <div className="mt-7 border-t border-[#292929] pt-5">
-                <p className="text-[14.5px] font-medium tracking-[0.02em] text-white sm:text-[15.5px]">
-                  Biết ơn &amp; Trân trọng - MT POD KOREA! ❤️
-                </p>
-              </div>
+                  <p className="mt-2 font-tet-serif text-base italic tracking-[0.02em] text-[#F7F0E1] sm:text-xl lg:text-[21px]">
+                    Tri ân khách hàng
+                  </p>
 
-              {/* Brand Identity Tiles */}
-              <div className="mt-8 grid grid-cols-1 gap-3 border-t border-[#292929] pt-7 sm:grid-cols-2">
-                {BRAND_IDENTITY_ITEMS.map((info) => (
-                  <div
-                    key={info.label}
-                    className="border border-[#292929] bg-[#0A0A0A] px-5 py-4 transition-colors duration-300 hover:border-white/35"
-                  >
-                    <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
-                      {info.label}
+                  <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#E5B869]/45 bg-[#050505]/75 px-3.5 py-1.5 text-center backdrop-blur-sm sm:px-5">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5B869]" />
+                    <span className="text-[11px] font-medium tracking-[0.02em] text-[#F5D08A] sm:whitespace-nowrap sm:text-[12.5px] sm:tracking-[0.03em]">
+                      Thời gian: 01/01/2027 – Hết Tết Âm Lịch
+                    </span>
+                  </div>
+
+                  <div className="my-4 h-px w-24 bg-gradient-to-r from-transparent via-[#E5B869]/75 to-transparent sm:w-28" />
+
+                  <div className="w-full rounded-[4px] border border-[#E5B869]/25 bg-[#050505]/68 px-4 py-4 text-left backdrop-blur-sm sm:px-7 sm:py-5">
+                    <p className="text-center text-[13px] leading-[1.68] text-[#F7F0E1]/95 sm:text-[13.5px]">
+                      Món quà nhỏ gửi tặng tất cả ace trước khi về VN đón Tết thay lời cảm ơn vì đã luôn đồng hành và ủng hộ em trong thời gian qua ^ ^
+
+
                     </p>
-                    <p className="mt-1.5 text-[14.5px] font-normal tracking-[0.02em] text-white sm:text-[15px]">
-                      {info.value}
+                    <p className="text-center text-[#F5D08A]">
+  Quà sẽ được gửi khi anh em đặt hàng trong thời gian diễn ra sự kiện
+</p>
+                    <div className="mt-3.5 border-t border-[#E5B869]/20 pt-3.5">
+                      <p className="text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F5D08A] sm:text-[12.5px]">
+                        Những món quà Tết sẽ bao gồm:
+                      </p>
+                      <ul className="mx-auto mt-2.5 grid max-w-lg gap-x-5 gap-y-1.5 text-[13px] leading-[1.6] text-[#F7F0E1] sm:grid-cols-2 sm:text-[13px]">
+                        <li>🧧 Bao lì xì đầu năm.</li>
+                        <li>🍬 Bánh kẹo mang hương vị Tết Việt.</li>
+                        <li>🎁 Thẻ cào lì xì may mắn.</li>
+                        <li>💌 Thiệp postcard viết tay &nbsp;^^</li>
+                      </ul>
+                    </div>
+
+                    <div className="mt-3.5 space-y-1.5 border-t border-[#E5B869]/20 pt-3.5 text-center text-[12.5px] leading-[1.65] text-[#E5D9C3] sm:text-[13px]">
+                      <p>
+                        Hy vọng những món quà này sẽ mang lại một chút niềm vui trong những ngày cận kề Tết xa nhà 
+                      </p>
+                      <p className="text-[#F7F0E1]/95">
+                        Chúc ace năm 2027 thật nhiều sức khỏe, tài lộc, luôn gặp nhiều may mắn và đạt được những mục tiêu mình mong muốn.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-0.5 text-center">
+                    <p className="font-tet-serif text-base italic tracking-[0.02em] text-[#F5D08A] sm:text-[17px]">
+                      Luôn biết ơn &amp; trân trọng..!!!
+                    </p>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#F7F0E1]/90">
+                      MTPODKOREA.COM
                     </p>
                   </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
 
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <Reveal delay={0.1}>
-              <BrandImageCarousel
-                slides={BRAND_CAROUSEL_SLIDES}
-                captionLeft="MT POD KOREA"
-                captionRight="EST. 2023"
-              />
-            </Reveal>
-          </div>
+                  <Link
+                    to="/lien-he"
+                    className="group mt-4 inline-flex min-h-[44px] items-center gap-2.5 border border-[#E5B869] bg-[#E5B869] px-7 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#050505] transition-colors duration-200 hover:bg-transparent hover:text-[#F5D08A]"
+                  >
+                    <span>LIÊN HỆ</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom brand info bar kept intact underneath the event card */}
+            <div className="mt-6 grid gap-4 border border-[#292929] bg-[#0A0A0A] px-6 py-6 text-center sm:grid-cols-2 lg:grid-cols-4">
+              <div className="px-2">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                  MT POD KOREA
+                </p>
+              </div>
+              <div className="px-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
+                  FOUNDER &amp; OWNER:{' '}
+                  <span className="font-medium text-white">LƯƠNG MẠNH TIẾN</span>
+                </p>
+              </div>
+              <div className="px-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
+                  BASED IN:{' '}
+                  <span className="font-medium text-white">GWANGJU, SOUTH KOREA</span>
+                </p>
+              </div>
+              <div className="px-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
+                  WEBSITE:{' '}
+                  <span className="font-medium text-white">MTPODKOREA.COM</span>
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -653,146 +712,87 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. SECTION 06 — EVENT TẾT 2027 */}
+      {/* 4. SECTION 04 — GIỚI THIỆU THƯƠNG HIỆU */}
       <section
-        id="uu-dai"
+        id="gioi-thieu-thuong-hieu"
         className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
       >
-        <div className="editorial-container">
-          <Reveal>
-            <div className="mb-10 max-w-2xl">
+        <div className="editorial-container grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="lg:col-span-7">
+            <Reveal>
               <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
-                <span className="tabular-nums text-[#E5B869]/80">06</span>
-                <span className="h-px w-6 bg-[#E5B869]/35" />
-                <span>SỰ KIỆN ĐẶC BIỆT • TẾT 2027</span>
+                <span className="tabular-nums text-white/60">04</span>
+                <span className="h-px w-6 bg-[#292929]" />
+                <span>GIỚI THIỆU THƯƠNG HIỆU</span>
               </div>
-              <h2 className="text-3xl font-light leading-[1.15] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px]">
-                Tri ân khách hàng.
+              <h2 className="text-3xl font-light leading-[1.16] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px]">
+                Chất lượng tạo uy tín. Tận tâm giữ trọn niềm tin.
               </h2>
-            </div>
 
-            <div className="relative overflow-hidden border border-[#E5B869]/30 bg-[#000000] shadow-[0_24px_80px_rgba(0,0,0,0.65)] lg:aspect-[1645/956]">
-              {/* Exact user-provided Tet 2027 frame rendered uncropped on both desktop and mobile */}
-              <img
-                src="./images/tet-2027-frame.jpg"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full select-none object-cover object-top lg:inset-0 lg:h-full lg:object-center"
-              />
-              {/* Subtle dark radial overlay to keep center text crisp while preserving all 4 corner decorations */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(ellipse 52% 72% at 50% 50%, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.04) 100%)',
-                }}
-              />
-              {/* Smooth bottom fade into pure black on mobile so the image edge never looks hard */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-[48vw] h-16 bg-gradient-to-b from-transparent to-[#000000] lg:hidden"
-              />
+              <p className="mt-5 inline-flex items-center gap-3 border-b border-[#292929] pb-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#A0A0A0]">
+                <span className="text-white">MT POD KOREA</span>
+                <span className="text-[#292929]">|</span> 
+                <span className="tabular-nums">EST. 2023</span>
+              </p>
 
-              <div className="relative z-10 flex h-full items-center justify-center px-3.5 pb-8 pt-[38vw] sm:px-14 sm:pb-10 sm:pt-44 lg:px-44 lg:py-8">
-                <div className="mx-auto flex w-full max-w-[580px] flex-col items-center text-center font-tet-sans">
-                  <p className="font-tet-serif text-[26px] font-medium uppercase tracking-[0.12em] text-[#F5D08A] drop-shadow-[0_2px_18px_rgba(229,184,105,0.3)] sm:text-4xl sm:tracking-[0.16em] lg:text-[42px] lg:leading-[1.1]">
-                    EVENT TẾT 2027
-                  </p>
+              <div className="mt-7 space-y-4 text-[14.5px] leading-[1.78] text-[#A0A0A0] sm:text-[15.5px]">
+                <p>
+                  Có mặt tại Hàn Quốc từ năm 2023, MT POD KOREA luôn mong muốn mang đến cho cộng
+                  đồng người Việt tại Hàn những trải nghiệm dịch vụ tốt nhất.
+                </p>
+                <p>
+                  Chúng tôi luôn chú trọng sự đa dạng về mẫu mã, chất lượng sản phẩm và chính sách
+                  chăm sóc khách hàng.
+                </p>
+                <p>
+                  Bên mình luôn kiểm tra kỹ sản phẩm trước khi gửi, hỗ trợ khách hàng nhiệt tình và
+                  áp dụng chính sách bảo hành 1 đổi 1 đối với các lỗi thuộc phạm vi bảo hành.
+                </p>
+                <p>
+                  Dù là khách hàng mới hay khách hàng đã đồng hành lâu năm, bên mình luôn dành sự
+                  quan tâm và hỗ trợ tận tình, kể cả sau khi mua hàng.
+                </p>
+                <p>
+                  Nếu có bất kỳ thắc mắc hay vấn đề gì, mọi người cứ thoải mái trao đổi với bên mình
+                  nhé. MT POD KOREA luôn sẵn sàng lắng nghe, tiếp thu ý kiến và hoàn thiện dịch vụ
+                  hơn mỗi ngày!
+                </p>
+              </div>
 
-                  <p className="mt-2 font-tet-serif text-base italic tracking-[0.02em] text-[#F7F0E1] sm:text-xl lg:text-[21px]">
-                    Tri ân khách hàng
-                  </p>
+              <div className="mt-7 border-t border-[#292929] pt-5">
+                <p className="text-[14.5px] font-medium tracking-[0.02em] text-white sm:text-[15.5px]">
+                  Biết ơn &amp; Trân trọng - MT POD KOREA! ❤️
+                </p>
+              </div>
 
-                  <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#E5B869]/45 bg-[#050505]/75 px-3.5 py-1.5 text-center backdrop-blur-sm sm:px-5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5B869]" />
-                    <span className="text-[11px] font-medium tracking-[0.02em] text-[#F5D08A] sm:whitespace-nowrap sm:text-[12.5px] sm:tracking-[0.03em]">
-                      Thời gian: 01/01/2027 – Hết Tết Âm Lịch
-                    </span>
-                  </div>
-
-                  <div className="my-4 h-px w-24 bg-gradient-to-r from-transparent via-[#E5B869]/75 to-transparent sm:w-28" />
-
-                  <div className="w-full rounded-[4px] border border-[#E5B869]/25 bg-[#050505]/68 px-4 py-4 text-left backdrop-blur-sm sm:px-7 sm:py-5">
-                    <p className="text-center text-[13px] leading-[1.68] text-[#F7F0E1]/95 sm:text-[13.5px]">
-                      Món quà nhỏ gửi tặng tất cả ace trước khi về VN đón Tết thay lời cảm ơn vì đã luôn đồng hành và ủng hộ em trong thời gian qua ^ ^
-
-
-                    </p>
-                    <p className="text-center text-[#F5D08A]">
-  Quà sẽ được gửi khi anh em đặt hàng trong thời gian diễn ra sự kiện
-</p>
-                    <div className="mt-3.5 border-t border-[#E5B869]/20 pt-3.5">
-                      <p className="text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F5D08A] sm:text-[12.5px]">
-                        Những món quà Tết sẽ bao gồm:
-                      </p>
-                      <ul className="mx-auto mt-2.5 grid max-w-lg gap-x-5 gap-y-1.5 text-[13px] leading-[1.6] text-[#F7F0E1] sm:grid-cols-2 sm:text-[13px]">
-                        <li>🧧 Bao lì xì đầu năm.</li>
-                        <li>🍬 Bánh kẹo mang hương vị Tết Việt.</li>
-                        <li>🎁 Thẻ cào lì xì may mắn.</li>
-                        <li>💌 Thiệp postcard viết tay &nbsp;^^</li>
-                      </ul>
-                    </div>
-
-                    <div className="mt-3.5 space-y-1.5 border-t border-[#E5B869]/20 pt-3.5 text-center text-[12.5px] leading-[1.65] text-[#E5D9C3] sm:text-[13px]">
-                      <p>
-                        Hy vọng những món quà này sẽ mang lại một chút niềm vui trong những ngày cận kề Tết xa nhà 
-                      </p>
-                      <p className="text-[#F7F0E1]/95">
-                        Chúc ace năm 2027 thật nhiều sức khỏe, tài lộc, luôn gặp nhiều may mắn và đạt được những mục tiêu mình mong muốn.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 space-y-0.5 text-center">
-                    <p className="font-tet-serif text-base italic tracking-[0.02em] text-[#F5D08A] sm:text-[17px]">
-                      Luôn biết ơn &amp; trân trọng..!!!
-                    </p>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#F7F0E1]/90">
-                      MTPODKOREA.COM
-                    </p>
-                  </div>
-
-                  <Link
-                    to="/lien-he"
-                    className="group mt-4 inline-flex min-h-[44px] items-center gap-2.5 border border-[#E5B869] bg-[#E5B869] px-7 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#050505] transition-colors duration-200 hover:bg-transparent hover:text-[#F5D08A]"
+              {/* Brand Identity Tiles */}
+              <div className="mt-8 grid grid-cols-1 gap-3 border-t border-[#292929] pt-7 sm:grid-cols-2">
+                {BRAND_IDENTITY_ITEMS.map((info) => (
+                  <div
+                    key={info.label}
+                    className="border border-[#292929] bg-[#0A0A0A] px-5 py-4 transition-colors duration-300 hover:border-white/35"
                   >
-                    <span>LIÊN HỆ</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-                </div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
+                      {info.label}
+                    </p>
+                    <p className="mt-1.5 text-[14.5px] font-normal tracking-[0.02em] text-white sm:text-[15px]">
+                      {info.value}
+                    </p>
+                  </div>
+                ))}
               </div>
-            </div>
+            </Reveal>
+          </div>
 
-            {/* Bottom brand info bar kept intact underneath the event card */}
-            <div className="mt-6 grid gap-4 border border-[#292929] bg-[#0A0A0A] px-6 py-6 text-center sm:grid-cols-2 lg:grid-cols-4">
-              <div className="px-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-                  MT POD KOREA
-                </p>
-              </div>
-              <div className="px-2">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
-                  FOUNDER &amp; OWNER:{' '}
-                  <span className="font-medium text-white">LƯƠNG MẠNH TIẾN</span>
-                </p>
-              </div>
-              <div className="px-2">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
-                  BASED IN:{' '}
-                  <span className="font-medium text-white">GWANGJU, SOUTH KOREA</span>
-                </p>
-              </div>
-              <div className="px-2">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#A0A0A0]">
-                  WEBSITE:{' '}
-                  <span className="font-medium text-white">MTPODKOREA.COM</span>
-                </p>
-              </div>
-            </div>
-          </Reveal>
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <Reveal delay={0.1}>
+              <BrandImageCarousel
+                slides={BRAND_CAROUSEL_SLIDES}
+                captionLeft="MT POD KOREA"
+                captionRight="EST. 2023"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
     </div>

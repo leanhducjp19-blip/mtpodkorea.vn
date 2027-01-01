@@ -36,7 +36,6 @@ export function CatalogDetailPage() {
   useEffect(() => {
     setActiveImageIdx(0);
     setLightboxOpen(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [id]);
 
   const galleryImages = item
