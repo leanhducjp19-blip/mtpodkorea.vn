@@ -100,19 +100,19 @@ export function CatalogCard({ item }: CatalogCardProps) {
         </div>
 
         {/* PHẦN 2 – Thông tin sản phẩm (nền trắng, padding & chiều cao đồng nhất) */}
-        <div className="flex flex-1 flex-col bg-white px-3.5 pb-3 pt-2.5 sm:px-3.5 sm:pb-3 sm:pt-3">
+        <div className="flex min-w-0 flex-1 flex-col bg-white px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3 sm:pt-3">
           {/* Danh mục */}
-          <span className="text-[10.5px] font-medium uppercase leading-none tracking-[0.04em] text-[#8A8A91]">
+          <span className="text-[10px] font-medium uppercase leading-none tracking-[0.04em] text-[#8A8A91] sm:text-[10.5px]">
             {item.category}
           </span>
 
           {/* Tên sản phẩm (in đậm, đồng đều chiều cao giữa các thẻ) */}
-          <h3 className="mt-1.5 line-clamp-2 min-h-[1.25em] text-[15px] font-bold leading-[1.2] tracking-[-0.02em] text-[#050505] sm:text-[17px]">
+          <h3 className="mt-1.5 line-clamp-2 min-h-[1.25em] break-words text-[13.5px] font-bold leading-[1.22] tracking-[-0.015em] text-[#050505] sm:text-[17px] sm:leading-[1.2] sm:tracking-[-0.02em]">
             {item.name}
           </h3>
 
           {/* Nicotine / Độ lạnh / Độ ngọt */}
-          <div className="mt-2 space-y-[2px] text-[11px] leading-[1.42] text-[#3A3A40] sm:text-[11.5px]">
+          <div className="mt-1.5 space-y-[2px] text-[10.5px] leading-[1.4] text-[#3A3A40] sm:mt-2 sm:text-[11.5px] sm:leading-[1.42]">
             <p className="truncate">
               <span className="text-[#4A4A50]">Nicotine: </span>
               <span className="tabular-nums font-normal text-[#333338]">
@@ -120,7 +120,7 @@ export function CatalogCard({ item }: CatalogCardProps) {
               </span>
             </p>
 
-            <p className="flex items-center gap-1 whitespace-nowrap">
+            <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
               <span className="text-[#4A4A50]">Độ lạnh:</span>
               <RatingStars
                 value={item.cooling}
@@ -131,7 +131,7 @@ export function CatalogCard({ item }: CatalogCardProps) {
               />
             </p>
 
-            <p className="flex items-center gap-1 whitespace-nowrap">
+            <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
               <span className="text-[#4A4A50]">Độ ngọt:</span>
               <RatingStars
                 value={item.sweetness}
@@ -144,11 +144,11 @@ export function CatalogCard({ item }: CatalogCardProps) {
           </div>
 
           {/* PHẦN 3 – Đường kẻ phân cách */}
-          <div className="mt-auto pt-2.5">
-            <div className="border-t border-[#3F3F46]/45 pt-2.5">
+          <div className="mt-auto pt-2 sm:pt-2.5">
+            <div className="border-t border-[#3F3F46]/45 pt-2 sm:pt-2.5">
               {/* PHẦN 4 – XEM CHI TIẾT & biểu tượng chiếc lá */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-normal uppercase tracking-[0.04em] text-[#4A4A50] transition-colors group-hover:text-[#000000]">
+              <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                <span className="text-[10px] font-normal uppercase tracking-[0.04em] text-[#4A4A50] transition-colors group-hover:text-[#000000] sm:text-[11px]">
                   Xem chi tiết
                 </span>
                 <JuiceCornerGlyph />
@@ -180,20 +180,20 @@ export function CatalogCard({ item }: CatalogCardProps) {
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#666666]">
+      <div className="flex min-w-0 flex-1 flex-col p-2.5 sm:p-4">
+        <span className="truncate text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#666666] sm:text-[10px] sm:tracking-[0.16em]">
           {getCategoryLabel(item.category)}
         </span>
-        <h3 className="mt-1 line-clamp-1 text-[14px] font-semibold leading-snug text-[#000000] sm:text-[15px]">
+        <h3 className="mt-1 line-clamp-2 break-words text-[13px] font-semibold leading-snug text-[#000000] sm:line-clamp-1 sm:text-[15px]">
           {item.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 flex-1 text-[12px] leading-relaxed text-[#555555]">
+        <p className="mt-1 line-clamp-2 flex-1 text-[11px] leading-relaxed text-[#555555] sm:mt-1.5 sm:text-[12px]">
           {item.description}
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#ECECEF] pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#000000] transition-colors group-hover:text-[#555555]">
+        <div className="mt-3 flex items-center justify-between border-t border-[#ECECEF] pt-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#000000] transition-colors group-hover:text-[#555555] sm:mt-4 sm:pt-3 sm:text-[11px] sm:tracking-[0.14em]">
           <span>Xem chi tiết</span>
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
       </div>
     </Link>

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrandLogo } from '../ui/BrandLogo';
-import { useContent } from '../../context/ContentContext';
+import { useSearchActions } from '../../context/ContentContext';
 
 interface DropdownLink {
   label: string;
@@ -73,7 +73,7 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>('pod');
-  const { setSearchOpen } = useContent();
+  const { setSearchOpen } = useSearchActions();
   const location = useLocation();
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -130,19 +130,21 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-[#000000] transition-all duration-300 ${
-          scrolled ? 'border-[#222222] py-3' : 'border-[#111111] py-4'
+        className={`fixed inset-x-0 top-0 z-50 border-b bg-[#000000]/95 backdrop-blur-md transition-[padding,border-color] duration-200 lg:bg-[#000000] lg:backdrop-blur-none ${
+          scrolled
+            ? 'border-[#222222] pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] lg:py-3'
+            : 'border-[#111111] pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] lg:py-4'
         }`}
       >
         <div
           ref={navRef}
-          className="editorial-container flex items-center justify-between gap-4"
+          className="editorial-container flex items-center justify-between gap-3 sm:gap-4"
         >
           {/* Left: Circular Logo + Brand Name */}
           <Link
             to="/"
             aria-label="MT POD KOREA Trang chủ"
-            className="shrink-0 transition-opacity hover:opacity-90"
+            className="min-w-0 shrink-0 transition-opacity hover:opacity-90"
           >
             <BrandLogo size="md" />
           </Link>
@@ -255,29 +257,30 @@ export function Header() {
             </button>
           </div>
 
-          {/* Mobile & Tablet Actions */}
-          <div className="flex items-center gap-2.5 lg:hidden">
+          {/* Mobile & Tablet Actions (minimum 44x44px tap targets) */}
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Tìm kiếm nội dung"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#222222] bg-[#111111] text-white transition-colors hover:border-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#222222] bg-[#111111] text-white transition-colors hover:border-white active:scale-95"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-[18px] w-[18px]" />
             </button>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#222222] bg-[#111111] text-white transition-colors hover:border-white"
+              aria-expanded={mobileOpen}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#222222] bg-[#111111] text-white transition-colors hover:border-white active:scale-95"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile / Tablet Hamburger Drawer */}
+      {/* Mobile / Tablet Hamburger Drawer (safe-area aware, one-hand friendly) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -285,8 +288,8 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#000000] px-6 pb-10 pt-28 lg:hidden"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between overflow-y-auto bg-[#000000] pb-[calc(2rem+env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[calc(5.25rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav className="border-t border-[#222222]" aria-label="Điều hướng di động">
               {PRIMARY_NAV.map((item, idx) => {
@@ -300,7 +303,8 @@ export function Header() {
                         <button
                           type="button"
                           onClick={() => setMobileExpanded(isExpanded ? null : item.key)}
-                          className="flex w-full items-center justify-between py-5 text-left text-base font-medium uppercase tracking-[0.18em] text-white"
+                          aria-expanded={isExpanded}
+                          className="flex min-h-[54px] w-full items-center justify-between py-4 text-left text-[15px] font-medium uppercase tracking-[0.18em] text-white active:bg-white/[0.04]"
                         >
                           <span>{item.label}</span>
                           <ChevronDown
@@ -315,15 +319,16 @@ export function Header() {
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: 'auto', opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.22 }}
+                              transition={{ duration: 0.2 }}
                               className="overflow-hidden"
                             >
-                              <div className="mb-4 space-y-1 border-l border-[#222222] pl-4">
+                              <div className="mb-3 space-y-1 border-l border-[#2A2A2E] pl-4">
                                 {item.children?.map((child) => (
                                   <Link
                                     key={child.label}
                                     to={child.to}
-                                    className="block py-2.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:text-[#BDBDBD]"
+                                    onClick={() => setMobileOpen(false)}
+                                    className="flex min-h-[44px] items-center py-2.5 text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#D4D4D8] transition-colors hover:text-white active:text-white"
                                   >
                                     {child.label}
                                   </Link>
@@ -337,7 +342,8 @@ export function Header() {
                       <NavLink
                         to={item.to}
                         end={item.end}
-                        className="flex items-center justify-between py-5 text-base font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#BDBDBD]"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex min-h-[54px] items-center justify-between py-4 text-[15px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:text-[#BDBDBD] active:bg-white/[0.04]"
                       >
                         <span>{item.label}</span>
                         <span className="tabular-nums text-[11px] text-[#BDBDBD]/60">
@@ -348,24 +354,9 @@ export function Header() {
                   </div>
                 );
               })}
-
-              <div className="mt-6 flex flex-wrap gap-3 text-[11px] uppercase tracking-[0.16em]">
-                <Link
-                  to="/gioi-thieu"
-                  className="border border-[#222222] bg-[#111111] px-4 py-2 text-[#BDBDBD] hover:border-white hover:text-white"
-                >
-                  Giới thiệu
-                </Link>
-                <Link
-                  to="/quan-tri"
-                  className="border border-[#222222] bg-[#111111] px-4 py-2 text-[#BDBDBD] hover:border-white hover:text-white"
-                >
-                  CMS Mẫu
-                </Link>
-              </div>
             </nav>
 
-            <div className="mt-10 space-y-2 border-t border-[#222222] pt-6 text-[11px] uppercase tracking-[0.18em] text-[#BDBDBD]">
+            <div className="mt-8 space-y-1.5 border-t border-[#222222] pt-5 text-[11px] uppercase tracking-[0.18em] text-[#BDBDBD]">
               <p>MT POD KOREA · Based in South Korea</p>
               <p className="text-white">MTPODKOREA.COM</p>
             </div>

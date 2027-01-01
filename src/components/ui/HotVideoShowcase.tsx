@@ -47,7 +47,7 @@ export function HotVideoShowcase({
     <section
       id="khu-vuc-hot"
       aria-labelledby="hot-video-heading"
-      className="scroll-mt-24 overflow-x-clip border-t border-[#222222] bg-[#0B0B0D] py-20 lg:py-28"
+      className="scroll-mt-24 overflow-x-clip border-t border-[#222222] bg-[#0B0B0D] py-14 sm:py-20 lg:py-28"
     >
       <div className="editorial-container">
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_minmax(250px,300px)_1fr] md:gap-6 lg:grid-cols-[1fr_340px_1fr] lg:gap-14">
@@ -175,7 +175,7 @@ export function HotVideoShowcase({
                       <button
                         type="button"
                         onClick={handleReplay}
-                        className="inline-flex items-center gap-2.5 rounded-full border border-white bg-black/80 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+                        className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white bg-black/80 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black active:scale-95"
                       >
                         <RotateCcw className="h-4 w-4" />
                         <span>Phát lại</span>

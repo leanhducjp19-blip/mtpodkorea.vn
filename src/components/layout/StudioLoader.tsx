@@ -1,20 +1,30 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+/**
+ * Màn hình khởi động tối giản, rút ngắn thời gian hiển thị để không làm chậm LCP trên điện thoại
+ * và tự bỏ qua khi người dùng bật chế độ giảm chuyển động của hệ điều hành.
+ */
 export function StudioLoader() {
-  const [visible, setVisible] = useState(true);
-  const [progress, setProgress] = useState(12);
+  const [visible, setVisible] = useState(() => !prefersReducedMotion());
+  const [progress, setProgress] = useState(25);
 
   useEffect(() => {
-    const t1 = window.setTimeout(() => setProgress(58), 160);
-    const t2 = window.setTimeout(() => setProgress(100), 420);
-    const t3 = window.setTimeout(() => setVisible(false), 780);
+    if (!visible) return undefined;
+    const t1 = window.setTimeout(() => setProgress(100), 120);
+    const t2 = window.setTimeout(() => setVisible(false), 320);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
-      window.clearTimeout(t3);
     };
-  }, []);
+  }, [visible]);
 
   return (
     <AnimatePresence>
@@ -23,30 +33,22 @@ export function StudioLoader() {
           key="studio-loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian"
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="flex flex-col items-center"
-          >
+          <div className="flex flex-col items-center">
             <span className="text-xs font-semibold uppercase tracking-[0.38em] text-white">
               MT POD KOREA
             </span>
-            <span className="mt-2 text-[10px] uppercase tracking-[0.26em] text-silver/70">
-              Archive System · Loading
-            </span>
-            <div className="mt-7 h-px w-44 overflow-hidden bg-white/10">
+            <div className="mt-5 h-px w-36 overflow-hidden bg-white/15">
               <motion.div
                 className="h-full bg-white"
                 initial={{ width: '0%' }}
                 animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
               />
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

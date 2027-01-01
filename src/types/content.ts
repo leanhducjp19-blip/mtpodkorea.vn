@@ -6,7 +6,7 @@ export interface ArchiveSpec {
 }
 
 /**
- * Cấu trúc dữ liệu chuẩn cho mỗi mục trong Catalog trưng bày (phi thương mại).
+ * Cấu trúc dữ liệu chuẩn cho mỗi mục trong Catalog trưng bày.
  * Bắt buộc có: id, name, image, category, description.
  */
 export interface ArchiveItem {
@@ -42,14 +42,4 @@ export interface ArchiveItem {
   summary: string;
   designNotes: string;
   specs: ArchiveSpec[];
-}
-
-export interface FeedbackMessage {
-  id: string;
-  name: string;
-  email: string;
-  topic: 'Trải nghiệm giao diện' | 'Nội dung tư liệu' | 'Đề xuất cải tiến' | 'Hợp tác sáng tạo';
-  message: string;
-  submittedAt: string;
-  status: 'Mới' | 'Đã đọc';
 }

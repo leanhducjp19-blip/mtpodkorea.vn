@@ -41,21 +41,21 @@ export function FlavorCard({ brand, flavor }: FlavorCardProps) {
       </div>
 
       {/* Thông tin hương vị nền trắng */}
-      <div className="flex flex-1 flex-col bg-white px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5 sm:pt-3">
+      <div className="flex min-w-0 flex-1 flex-col bg-white px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-3">
         {/* Tên hãng & mã vị */}
-        <div className="flex items-center justify-between gap-2 text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-[#78787F]">
+        <div className="flex items-center justify-between gap-1.5 text-[9.5px] font-medium uppercase leading-none tracking-[0.06em] text-[#78787F] sm:gap-2 sm:text-[10px] sm:tracking-[0.08em]">
           <span className="truncate">{flavor.group ?? brand.brandName}</span>
           <span className="tabular-nums shrink-0 text-[#9A9AA2]">{flavor.code}</span>
         </div>
 
         {/* Tên hương vị */}
-        <h3 className="mt-1.5 line-clamp-2 min-h-[2.45em] text-[14px] font-bold leading-[1.22] tracking-[-0.015em] text-[#050505] sm:text-[15px]">
+        <h3 className="mt-1.5 line-clamp-2 min-h-[2.45em] break-words text-[13px] font-bold leading-[1.22] tracking-[-0.015em] text-[#050505] sm:text-[15px]">
           {flavor.name}
         </h3>
 
         {/* Thông số đã xác minh trong dữ liệu */}
         {(nicotine || volume || cooling || sweetness) && (
-          <div className="mt-2 space-y-[3px] text-[11px] leading-[1.4] text-[#3A3A40]">
+          <div className="mt-1.5 space-y-[2.5px] text-[10.5px] leading-[1.38] text-[#3A3A40] sm:mt-2 sm:space-y-[3px] sm:text-[11px] sm:leading-[1.4]">
             {nicotine && (
               <p className="truncate">
                 <span className="text-[#6B6B73]">Nicotine: </span>
@@ -69,7 +69,7 @@ export function FlavorCard({ brand, flavor }: FlavorCardProps) {
               </p>
             )}
             {typeof cooling === 'number' && (
-              <p className="flex items-center gap-1 whitespace-nowrap">
+              <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
                 <span className="text-[#6B6B73]">Độ lạnh:</span>
                 <RatingStars
                   value={cooling}
@@ -81,7 +81,7 @@ export function FlavorCard({ brand, flavor }: FlavorCardProps) {
               </p>
             )}
             {typeof sweetness === 'number' && (
-              <p className="flex items-center gap-1 whitespace-nowrap">
+              <p className="flex flex-wrap items-center gap-x-1 gap-y-0.5">
                 <span className="text-[#6B6B73]">Độ ngọt:</span>
                 <RatingStars
                   value={sweetness}
@@ -96,9 +96,9 @@ export function FlavorCard({ brand, flavor }: FlavorCardProps) {
         )}
 
         {/* Thanh phân cách + XEM CHI TIẾT luôn thẳng hàng ở đáy mỗi thẻ */}
-        <div className="mt-auto pt-3">
-          <div className="flex items-center justify-between gap-2 border-t border-[#E0E0E5] pt-2.5">
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#111111] transition-colors group-hover:text-[#55555A] sm:text-[11px]">
+        <div className="mt-auto pt-2.5 sm:pt-3">
+          <div className="flex items-center justify-between gap-1.5 border-t border-[#E0E0E5] pt-2 sm:gap-2 sm:pt-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#111111] transition-colors group-hover:text-[#55555A] sm:text-[11px] sm:tracking-[0.12em]">
               Xem chi tiết
             </span>
             <ArrowUpRight

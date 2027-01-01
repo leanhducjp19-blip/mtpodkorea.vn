@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { useContent } from '../context/ContentContext';
+import { useCatalog } from '../context/ContentContext';
 import { getCategoryLabel } from '../data/catalog';
 import { getBrandCollectionByBrandId } from '../data/flavors';
 import { getPodBrandByBrandId } from '../data/podCollections';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { CatalogCard } from '../components/ui/CatalogCard';
 import { DetailLightbox } from '../components/ui/DetailLightbox';
 
@@ -25,7 +26,7 @@ const HIDDEN_SPEC_LABELS = new Set(['mã hồ sơ', 'số lượng ảnh']);
  */
 export function CatalogDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { archiveItems } = useContent();
+  const archiveItems = useCatalog();
 
   const item = archiveItems.find((entry) => entry.id === id);
 
@@ -52,12 +53,19 @@ export function CatalogDetailPage() {
   const activeImageSrc = galleryImages[safeActiveIdx] ?? item?.detailImage ?? item?.image ?? '';
 
   const showPrevImage = () => {
+    if (!hasGallery) return;
     setActiveImageIdx((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
   };
 
   const showNextImage = () => {
+    if (!hasGallery) return;
     setActiveImageIdx((prev) => (prev + 1) % galleryImages.length);
   };
+
+  const stageSwipe = useSwipeGesture({
+    onSwipeLeft: showNextImage,
+    onSwipeRight: showPrevImage,
+  });
 
   useDocumentTitle(
     item
@@ -126,13 +134,13 @@ export function CatalogDetailPage() {
   pushSpec('Trọng lượng', item.weight);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#000000] pb-24 pt-28 text-white sm:pt-32">
+    <div className="min-h-screen overflow-x-clip bg-[#000000] pb-20 pt-[calc(5.25rem+env(safe-area-inset-top))] text-white sm:pb-24 sm:pt-32">
       <div className="editorial-container">
         {/* Top Navigation Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1D20] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D1D20] pb-4 sm:gap-4 sm:pb-5">
           <Link
             to={`/thu-vien?category=${encodeURIComponent(item.category)}`}
-            className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#BDBDBD] transition-colors hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BDBDBD] transition-colors hover:text-white sm:min-h-0 sm:tracking-[0.18em]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại sản phẩm {categoryLabel}</span>
@@ -157,7 +165,10 @@ export function CatalogDetailPage() {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Left: Product Image Stage + Multi-Image Thumbnails */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="product-image-frame aspect-square w-full border border-[#1E1E22] bg-[#0A0A0C]">
+            <div
+              {...(hasGallery ? stageSwipe : {})}
+              className="product-image-frame aspect-square w-full touch-pan-y select-none border border-[#1E1E22] bg-[#0A0A0C]"
+            >
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
@@ -168,6 +179,7 @@ export function CatalogDetailPage() {
                   src={activeImageSrc}
                   alt={`${item.name} — ảnh ${safeActiveIdx + 1}`}
                   decoding="async"
+                  draggable={false}
                   className="product-image-fit"
                 />
               </button>
@@ -178,7 +190,7 @@ export function CatalogDetailPage() {
                     type="button"
                     onClick={showPrevImage}
                     aria-label="Ảnh trước"
-                    className="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90"
+                    className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90 active:scale-95 sm:left-3 sm:h-10 sm:w-10"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -186,7 +198,7 @@ export function CatalogDetailPage() {
                     type="button"
                     onClick={showNextImage}
                     aria-label="Ảnh tiếp theo"
-                    className="absolute right-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90"
+                    className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90 active:scale-95 sm:right-3 sm:h-10 sm:w-10"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -286,10 +298,12 @@ export function CatalogDetailPage() {
                   {specRows.map((spec) => (
                     <div
                       key={spec.label}
-                      className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]"
+                      className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]"
                     >
                       <dt className="shrink-0 text-[#8E8E93]">{spec.label}</dt>
-                      <dd className="text-right font-light text-white">{spec.value}</dd>
+                      <dd className="min-w-0 break-words font-light text-white sm:text-right">
+                        {spec.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -354,9 +368,11 @@ export function CatalogDetailPage() {
               </Link>
             </div>
 
-            <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {related.map((rel) => (
-                <CatalogCard key={rel.id} item={rel} />
+                <div key={rel.id} className="h-full min-w-0">
+                  <CatalogCard item={rel} />
+                </div>
               ))}
             </div>
           </section>

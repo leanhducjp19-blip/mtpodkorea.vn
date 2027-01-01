@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useSwipeGesture } from '../../hooks/useSwipeGesture';
 
 interface DetailLightboxProps {
   open: boolean;
@@ -26,6 +27,15 @@ export function DetailLightbox({
   const hasMultiple = images.length > 1;
   const safeIndex = activeIndex >= 0 && activeIndex < images.length ? activeIndex : 0;
   const currentSrc = images[safeIndex] ?? '';
+
+  const stageSwipe = useSwipeGesture({
+    onSwipeLeft: () => {
+      if (hasMultiple) onChangeIndex((safeIndex + 1) % images.length);
+    },
+    onSwipeRight: () => {
+      if (hasMultiple) onChangeIndex((safeIndex - 1 + images.length) % images.length);
+    },
+  });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -55,7 +65,7 @@ export function DetailLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/95 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[95] flex h-[100dvh] items-center justify-center bg-black/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-sm sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
@@ -63,10 +73,10 @@ export function DetailLightbox({
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden border border-[#26262A] bg-[#08080A]"
+            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden border border-[#26262A] bg-[#08080A]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#1E1E22] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#1E1E22] px-3.5 py-2.5 sm:gap-4 sm:px-5 sm:py-3">
               <div className="flex min-w-0 items-center gap-3 text-[11px] uppercase tracking-[0.18em]">
                 <span className="truncate font-medium text-white">{title}</span>
                 {hasMultiple && (
@@ -79,19 +89,23 @@ export function DetailLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng xem ảnh lớn"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#2E2E33] text-[#BDBDBD] transition-colors hover:border-white hover:text-white"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2E2E33] text-[#BDBDBD] transition-colors hover:border-white hover:text-white active:scale-95 sm:h-9 sm:w-9"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Stage */}
-            <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-[#030304] p-2 sm:p-4">
+            {/* Stage (supports horizontal swipe on mobile) */}
+            <div
+              {...(hasMultiple ? stageSwipe : {})}
+              className="relative flex min-h-0 min-w-0 flex-1 touch-pan-y select-none items-center justify-center overflow-hidden bg-[#030304] p-2 sm:p-4"
+            >
               <img
                 src={currentSrc}
                 alt={`${title} — ảnh ${safeIndex + 1}`}
                 decoding="async"
-                className="block max-h-[72vh] w-auto max-w-full object-contain object-center"
+                draggable={false}
+                className="block max-h-[68dvh] w-auto max-w-full object-contain object-center sm:max-h-[72dvh]"
               />
 
               {hasMultiple && (
@@ -100,7 +114,7 @@ export function DetailLightbox({
                     type="button"
                     onClick={() => onChangeIndex((safeIndex - 1 + images.length) % images.length)}
                     aria-label="Ảnh trước"
-                    className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:border-white hover:bg-black/95"
+                    className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white transition-colors hover:border-white hover:bg-black/95 active:scale-95 sm:left-3 sm:h-10 sm:w-10"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -108,7 +122,7 @@ export function DetailLightbox({
                     type="button"
                     onClick={() => onChangeIndex((safeIndex + 1) % images.length)}
                     aria-label="Ảnh tiếp theo"
-                    className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:border-white hover:bg-black/95"
+                    className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white transition-colors hover:border-white hover:bg-black/95 active:scale-95 sm:right-3 sm:h-10 sm:w-10"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>

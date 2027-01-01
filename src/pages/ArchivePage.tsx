@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, RotateCcw, Search, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Reveal } from '../components/ui/Reveal';
 import { CatalogCard } from '../components/ui/CatalogCard';
-import { useContent } from '../context/ContentContext';
+import { useCatalog } from '../context/ContentContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { CATALOG_CATEGORIES, CATEGORY_META, getCategoryLabel } from '../data/catalog';
 import type { ArchiveCategory } from '../types/content';
@@ -14,7 +14,7 @@ const ALL_FILTER = 'Tất cả';
 const UNKNOWN_NIC_VALUE = '__unknown__';
 
 export function ArchivePage() {
-  const { archiveItems } = useContent();
+  const archiveItems = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const gridTopRef = useRef<HTMLDivElement>(null);
 
@@ -224,22 +224,22 @@ export function ArchivePage() {
 
   // Unified Page Header & Controls shared across TẤT CẢ / POD / JUICE / OCC & PHỤ KIỆN
   return (
-    <div className="min-h-screen bg-[#000000] pb-24 pt-28 sm:pt-36">
+    <div className="min-h-screen bg-[#000000] pb-20 pt-[calc(5.75rem+env(safe-area-inset-top))] sm:pb-24 sm:pt-36">
       <div className="editorial-container">
         {/* A. Main Page Title */}
         <Reveal>
-          <h1 className="text-4xl font-light tracking-[-0.035em] text-white sm:text-5xl lg:text-[58px]">
+          <h1 className="text-[30px] font-light tracking-[-0.03em] text-white sm:text-5xl lg:text-[58px]">
             {pageHeading}
           </h1>
         </Reveal>
 
         {/* B. Horizontal Divider Line */}
-        <div className="mt-7 h-px w-full bg-gradient-to-r from-[#BDBDBD]/60 via-[#222222] to-transparent" />
+        <div className="mt-5 h-px w-full bg-gradient-to-r from-[#BDBDBD]/60 via-[#222222] to-transparent sm:mt-7" />
 
         {/* C. Category Filter Tabs, D. Search Box, Sub-filters & E. Result Summary */}
-        <div ref={gridTopRef} className="flex flex-col gap-4 border-b border-[#222222] py-5">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
+        <div ref={gridTopRef} className="flex flex-col gap-3.5 border-b border-[#222222] py-4 sm:gap-4 sm:py-5">
+          <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+            <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {CATALOG_CATEGORIES.map((category) => {
                 const active = activeCategory === category;
                 const count =
@@ -252,7 +252,7 @@ export function ArchivePage() {
                     key={category}
                     type="button"
                     onClick={() => handleCategoryChange(category)}
-                    className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                    className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors sm:gap-2 sm:px-4 sm:tracking-[0.16em] ${
                       active
                         ? 'border-white bg-white text-[#000000]'
                         : 'border-[#222222] bg-[#111111] text-[#BDBDBD] hover:border-white hover:text-white'
@@ -275,20 +275,21 @@ export function ArchivePage() {
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#BDBDBD]" />
               <input
                 type="text"
+                enterKeyHint="search"
                 value={query}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder={
                   isJuiceView ? 'Tìm tên Juice, hương vị, mã...' : 'Tìm tên sản phẩm, mã...'
                 }
                 aria-label={isJuiceView ? 'Tìm kiếm sản phẩm Juice' : 'Tìm kiếm sản phẩm'}
-                className="h-10 w-full border border-[#222222] bg-[#111111] pl-10 pr-8 text-[13px] text-white placeholder:text-[#BDBDBD]/60 focus:border-white focus:outline-none"
+                className="h-11 w-full border border-[#222222] bg-[#111111] pl-10 pr-11 text-[16px] text-white placeholder:text-[#BDBDBD]/60 focus:border-white focus:outline-none sm:h-10 sm:pr-9 sm:text-[13px]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => handleSearchChange('')}
                   aria-label="Xóa từ khóa tìm kiếm"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#BDBDBD] hover:text-white"
+                  className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[#BDBDBD] hover:text-white sm:h-9 sm:w-9"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -297,10 +298,10 @@ export function ArchivePage() {
           </div>
 
           {showSubFilters && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#1B1B1E] pt-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#1B1B1E] pt-3 sm:gap-x-5">
               {brandOptions.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#BDBDBD]/80">
+                <div className="no-scrollbar flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
+                  <span className="shrink-0 text-[10.5px] uppercase tracking-[0.16em] text-[#BDBDBD]/80">
                     Dòng:
                   </span>
                   {[ALL_FILTER, ...brandOptions].map((brand) => {
@@ -310,7 +311,7 @@ export function ArchivePage() {
                         key={brand}
                         type="button"
                         onClick={() => handleBrandChange(brand)}
-                        className={`rounded-[2px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                        className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-[2px] border px-3 py-1.5 text-[11px] font-medium transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
                           active
                             ? 'border-white bg-white text-[#000000]'
                             : 'border-[#2A2A2E] bg-[#0D0D0F] text-[#BDBDBD] hover:border-white/70 hover:text-white'
@@ -324,14 +325,14 @@ export function ArchivePage() {
               )}
 
               {nicotineOptions.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#BDBDBD]/80">
+                <div className="no-scrollbar flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
+                  <span className="shrink-0 text-[10.5px] uppercase tracking-[0.16em] text-[#BDBDBD]/80">
                     Nicotine:
                   </span>
                   <button
                     type="button"
                     onClick={() => handleNicotineChange(ALL_FILTER)}
-                    className={`rounded-[2px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                    className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-[2px] border px-3 py-1.5 text-[11px] font-medium transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
                       activeNicotine === ALL_FILTER
                         ? 'border-white bg-white text-[#000000]'
                         : 'border-[#2A2A2E] bg-[#0D0D0F] text-[#BDBDBD] hover:border-white/70 hover:text-white'
@@ -346,7 +347,7 @@ export function ArchivePage() {
                         key={opt.value}
                         type="button"
                         onClick={() => handleNicotineChange(opt.value)}
-                        className={`tabular-nums rounded-[2px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                        className={`tabular-nums min-h-[38px] shrink-0 whitespace-nowrap rounded-[2px] border px-3 py-1.5 text-[11px] font-medium transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
                           active
                             ? 'border-white bg-white text-[#000000]'
                             : 'border-[#2A2A2E] bg-[#0D0D0F] text-[#BDBDBD] hover:border-white/70 hover:text-white'
@@ -409,8 +410,8 @@ export function ArchivePage() {
           <div
             className={
               isJuiceView
-                ? 'mt-8 grid grid-cols-2 gap-x-[12px] gap-y-[14px] sm:gap-x-[15px] sm:gap-y-[18px] md:grid-cols-3 lg:grid-cols-5'
-                : 'mt-10 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
+                ? 'mt-6 grid grid-cols-2 gap-x-2.5 gap-y-3 sm:mt-8 sm:gap-x-[15px] sm:gap-y-[18px] md:grid-cols-3 lg:grid-cols-5'
+                : 'mt-6 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
             }
           >
             {pagedItems.map((item, idx) => (
@@ -437,7 +438,7 @@ export function ArchivePage() {
               type="button"
               onClick={() => goToPage(safePage - 1)}
               disabled={safePage === 1}
-              className="inline-flex h-10 items-center gap-1.5 border border-[#222222] bg-[#111111] px-4 text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:border-white disabled:cursor-not-allowed disabled:opacity-35"
+              className="inline-flex h-11 items-center gap-1.5 border border-[#222222] bg-[#111111] px-4 text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:border-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-10"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>Trước</span>
@@ -451,7 +452,7 @@ export function ArchivePage() {
                   type="button"
                   onClick={() => goToPage(pageNum)}
                   aria-current={active ? 'page' : undefined}
-                  className={`tabular-nums flex h-10 w-10 items-center justify-center border text-[12px] font-medium transition-colors ${
+                  className={`tabular-nums flex h-11 w-11 items-center justify-center border text-[12px] font-medium transition-colors sm:h-10 sm:w-10 ${
                     active
                       ? 'border-white bg-white text-[#000000]'
                       : 'border-[#222222] bg-[#111111] text-[#BDBDBD] hover:border-white hover:text-white'
@@ -466,7 +467,7 @@ export function ArchivePage() {
               type="button"
               onClick={() => goToPage(safePage + 1)}
               disabled={safePage === totalPages}
-              className="inline-flex h-10 items-center gap-1.5 border border-[#222222] bg-[#111111] px-4 text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:border-white disabled:cursor-not-allowed disabled:opacity-35"
+              className="inline-flex h-11 items-center gap-1.5 border border-[#222222] bg-[#111111] px-4 text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:border-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-10"
             >
               <span>Sau</span>
               <ChevronRight className="h-4 w-4" />

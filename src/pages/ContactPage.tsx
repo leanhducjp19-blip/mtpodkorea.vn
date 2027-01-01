@@ -134,25 +134,26 @@ export function ContactPage() {
   const [instagramNotice, setInstagramNotice] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#000000] pb-28 pt-28 text-white sm:pb-32 sm:pt-36">
+    <div className="min-h-screen bg-[#000000] pb-20 pt-[calc(5.75rem+env(safe-area-inset-top))] text-white sm:pb-32 sm:pt-36">
       <div className="editorial-container">
         {/* A. Intro Section */}
         <Reveal className="max-w-4xl">
-          <div className="mb-6 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em] text-[#A0A0A0]">
+          <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0] sm:mb-6 sm:tracking-[0.26em]">
             <span>GET IN TOUCH</span>
             <span className="h-px w-8 bg-[#3A3A3E]" />
             <span className="text-white">MT POD KOREA</span>
           </div>
 
-          <h1 className="text-4xl font-light tracking-[-0.035em] text-white sm:text-5xl lg:text-[60px] lg:leading-[1.12]">
+          <h1 className="text-[30px] font-light leading-[1.18] tracking-[-0.03em] text-white sm:text-5xl lg:text-[60px] lg:leading-[1.12]">
             Liên hệ ngay để nhận ưu đãi nhé anh em{' '}
             <motion.img
               src="./images/contact-mascot.png"
               alt="MT POD KOREA mascot"
+              decoding="async"
               initial={{ opacity: 0, scale: 0.88, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="ml-1 inline-block h-11 w-11 shrink-0 object-contain align-[-0.18em] sm:ml-2 sm:h-14 sm:w-14 lg:h-[68px] lg:w-[68px]"
+              className="ml-1 inline-block h-10 w-10 shrink-0 object-contain align-[-0.18em] sm:ml-2 sm:h-14 sm:w-14 lg:h-[68px] lg:w-[68px]"
             />
           </h1>
 
@@ -167,7 +168,7 @@ export function ContactPage() {
         <Reveal delay={0.06} className="mt-12 sm:mt-14">
           <section
             aria-label="Thông tin Founder & Owner"
-            className="relative overflow-hidden border border-[#242428] bg-[#0A0A0C] px-7 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16"
+            className="relative overflow-hidden border border-[#242428] bg-[#0A0A0C] px-5 py-8 sm:px-12 sm:py-14 lg:px-16 lg:py-16"
           >
             {/* Subtle architectural corner lines */}
             <span
@@ -229,11 +230,11 @@ export function ContactPage() {
                     />
                   </div>
 
-                  <div className="mt-10 sm:mt-12">
+                  <div className="mt-7 sm:mt-12">
                     <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8E8E93] transition-colors duration-300 group-hover:text-[#BDBDBD]">
                       {card.label}
                     </p>
-                    <p className="mt-2 break-words text-[19px] font-light tracking-[-0.01em] text-white sm:text-[21px]">
+                    <p className="mt-2 break-words text-[18px] font-light tracking-[-0.01em] text-white sm:text-[21px]">
                       {card.value}
                     </p>
                     {card.isUnconfigured && instagramNotice && (

@@ -51,12 +51,12 @@ function ZaloGlyph() {
  */
 export function FloatingContactButtons() {
   const buttonClass =
-    'group inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#000000] text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-200 ease-out hover:scale-110 hover:border-white/75 hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:h-11 sm:w-11 lg:h-12 lg:w-12';
+    'group inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#000000]/90 text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-200 ease-out hover:scale-110 hover:border-white/75 hover:shadow-[0_12px_28px_rgba(255,255,255,0.16)] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 lg:h-12 lg:w-12';
 
   return (
     <aside
       aria-label="Liên hệ nhanh"
-      className="fixed left-2.5 top-1/2 z-[60] flex -translate-y-1/2 flex-col gap-3 sm:left-4 lg:left-5"
+      className="fixed left-[max(0.5rem,env(safe-area-inset-left))] top-1/2 z-30 flex -translate-y-1/2 flex-col gap-3 sm:left-[max(1rem,env(safe-area-inset-left))] lg:left-[max(1.25rem,env(safe-area-inset-left))]"
     >
       <a
         href={FACEBOOK_URL}

@@ -38,7 +38,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#292929] bg-[#050505] pb-10 pt-20 text-white">
+    <footer className="border-t border-[#292929] bg-[#050505] pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-14 text-white sm:pt-20">
       <div className="editorial-container">
         <div className="grid gap-12 pb-14 lg:grid-cols-12">
           {/* Brand Column */}
@@ -57,16 +57,19 @@ export function Footer() {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
                 Danh mục
               </h3>
-              <ul className="mt-5 space-y-3 text-[13.5px] text-[#A0A0A0]">
+              <ul className="mt-4 space-y-1 text-[13.5px] text-[#A0A0A0] sm:mt-5 sm:space-y-3">
                 <li>
-                  <Link to="/" className="transition-colors hover:text-white">
+                  <Link
+                    to="/"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
+                  >
                     Trang chủ
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/thu-vien?category=POD"
-                    className="transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
                   >
                     Pod System
                   </Link>
@@ -74,7 +77,7 @@ export function Footer() {
                 <li>
                   <Link
                     to="/thu-vien?category=JUICE"
-                    className="transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
                   >
                     Juice
                   </Link>
@@ -82,7 +85,7 @@ export function Footer() {
                 <li>
                   <Link
                     to="/thu-vien?category=PH%E1%BB%A4+KI%E1%BB%86N"
-                    className="transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
                   >
                     OCC &amp; Phụ kiện
                   </Link>
@@ -91,7 +94,7 @@ export function Footer() {
                   <button
                     type="button"
                     onClick={() => handleSectionLink('uu-dai')}
-                    className="transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-white sm:min-h-0"
                   >
                     Ưu đãi
                   </button>
@@ -103,12 +106,12 @@ export function Footer() {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
                 Thông tin
               </h3>
-              <ul className="mt-5 space-y-3 text-[13.5px] text-[#A0A0A0]">
+              <ul className="mt-4 space-y-1 text-[13.5px] text-[#A0A0A0] sm:mt-5 sm:space-y-3">
                 <li>
                   <button
                     type="button"
                     onClick={() => handleSectionLink('gioi-thieu-thuong-hieu')}
-                    className="text-left transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center text-left transition-colors hover:text-white sm:min-h-0"
                   >
                     Giới thiệu thương hiệu
                   </button>
@@ -117,7 +120,7 @@ export function Footer() {
                   <button
                     type="button"
                     onClick={() => handleSectionLink('chinh-sach-bao-hanh')}
-                    className="text-left transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center text-left transition-colors hover:text-white sm:min-h-0"
                   >
                     Chính sách bảo hành
                   </button>
@@ -126,7 +129,7 @@ export function Footer() {
                   <button
                     type="button"
                     onClick={() => handleSectionLink('giao-hang-van-chuyen')}
-                    className="text-left transition-colors hover:text-white"
+                    className="inline-flex min-h-[38px] items-center text-left transition-colors hover:text-white sm:min-h-0"
                   >
                     Giao hàng &amp; vận chuyển ( 택배 )
                   </button>

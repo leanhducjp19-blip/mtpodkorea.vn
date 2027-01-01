@@ -7,7 +7,7 @@ import { BrandLogo } from '../components/ui/BrandLogo';
 import { BrandImageCarousel, type BrandCarouselSlide } from '../components/ui/BrandImageCarousel';
 import { CatalogCard } from '../components/ui/CatalogCard';
 import { HotVideoShowcase } from '../components/ui/HotVideoShowcase';
-import { useContent } from '../context/ContentContext';
+import { useCatalog } from '../context/ContentContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { CATEGORY_META, HERO_BANNER_SLIDES } from '../data/catalog';
 import type { ArchiveCategory } from '../types/content';
@@ -127,7 +127,7 @@ export function HomePage() {
     'Website catalog trưng bày thiết kế tối giản theo phong cách Black & White Luxury. Phân loại thông tin POD, JUICE, OCC & PHỤ KIỆN hoàn toàn phi thương mại.'
   );
 
-  const { archiveItems } = useContent();
+  const archiveItems = useCatalog();
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [openPolicyKeys, setOpenPolicyKeys] = useState<Record<string, boolean>>({
     'warranty-01': true,
@@ -161,8 +161,8 @@ export function HomePage() {
 
   return (
     <div className="bg-[#000000] text-white">
-      {/* 1. FULL-WIDTH CENTERED BLACK & WHITE LUXURY HERO BANNER (GIỮ NGUYÊN) */}
-      <section className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#000000] pt-20">
+      {/* 1. FULL-WIDTH CENTERED BLACK & WHITE LUXURY HERO BANNER */}
+      <section className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#000000] pb-8 pt-[calc(4.75rem+env(safe-area-inset-top))] sm:pb-0 sm:pt-20">
         <div className="pointer-events-none absolute inset-0 bg-[#000000]">
           {HERO_BANNER_SLIDES.map((slide, index) => {
             const isActive = index === activeSlideIndex;
@@ -197,11 +197,12 @@ export function HomePage() {
           />
         </div>
 
+        {/* Heavy SVG turbulence smoke hidden on small smartphones to keep scrolling smooth */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1600 900"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
         >
           <defs>
             <filter id="smokeSoft" x="-30%" y="-30%" width="160%" height="160%">
@@ -244,41 +245,41 @@ export function HomePage() {
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#000000] to-transparent" />
 
-        <div className="editorial-container relative z-10 flex flex-col items-center py-20 text-center">
+        <div className="editorial-container relative z-10 flex flex-col items-center py-10 text-center sm:py-20">
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center"
           >
             <BrandLogo size="lg" stacked />
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.22 }}
-            className="mt-8 flex items-center gap-4"
+            transition={{ duration: 0.65, delay: 0.14 }}
+            className="mt-6 flex items-center gap-3 sm:mt-8 sm:gap-4"
           >
-            <span className="h-px w-10 bg-[#222222] sm:w-16" />
-            <span className="flex flex-col items-center gap-1.5 text-[11px] font-medium tracking-[0.26em] text-white sm:text-[12px]">
+            <span className="h-px w-8 bg-[#222222] sm:w-16" />
+            <span className="flex flex-col items-center gap-1.5 text-[11px] font-medium tracking-[0.22em] text-white sm:text-[12px] sm:tracking-[0.26em]">
               <span>Tuyển Sỉ &amp; CTV</span>
-              <span className="text-[10px] tracking-[0.28em] text-[#BDBDBD] sm:text-[11px]">
+              <span className="text-[10px] tracking-[0.22em] text-[#BDBDBD] sm:text-[11px] sm:tracking-[0.28em]">
                 Wholesale • Distribution
               </span>
             </span>
-            <span className="h-px w-10 bg-[#222222] sm:w-16" />
+            <span className="h-px w-8 bg-[#222222] sm:w-16" />
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.35 }}
-            className="mt-6 max-w-3xl text-center leading-[1.15] text-white"
+            transition={{ duration: 0.65, delay: 0.24 }}
+            className="mt-5 max-w-3xl text-center leading-[1.15] text-white sm:mt-6"
           >
             <span
               style={{ fontFamily: "'Manrope', sans-serif" }}
-              className="block text-[32px] font-normal uppercase tracking-[0.02em] text-white sm:text-[46px] lg:text-[56px]"
+              className="block text-[clamp(26px,7.5vw,32px)] font-normal uppercase tracking-[0.02em] text-white sm:text-[46px] lg:text-[56px]"
             >
               LƯƠNG MẠNH TIẾN
             </span>
@@ -298,24 +299,24 @@ export function HomePage() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.6 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-4"
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="mt-8 flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:gap-4"
           >
             <button
               type="button"
               onClick={() =>
                 document.getElementById('khu-vuc-catalog')?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="group inline-flex items-center gap-3 border border-white bg-white px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#000000] transition-colors duration-200 hover:border-[#BDBDBD] hover:bg-[#BDBDBD]"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-white bg-white px-5 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#000000] transition-colors duration-200 hover:border-[#BDBDBD] hover:bg-[#BDBDBD] sm:px-7 sm:text-[12px] sm:tracking-[0.18em]"
             >
               <span>TÌM KIẾM SẢN PHẨM BẠN CẦN</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
             </button>
             <Link
               to="/thu-vien"
-              className="inline-flex items-center gap-3 border border-[#222222] bg-[#111111]/90 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:border-white hover:text-[#BDBDBD]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-3 border border-[#323236] bg-[#111111]/90 px-6 py-3.5 text-[11.5px] font-medium uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:border-white hover:text-[#BDBDBD] sm:border-[#222222] sm:px-7 sm:text-[12px] sm:tracking-[0.18em]"
             >
               <span>POD &amp; JUICE</span>
             </Link>
@@ -325,11 +326,11 @@ export function HomePage() {
             type="button"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.85 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
             onClick={() =>
               document.getElementById('khu-vuc-hot')?.scrollIntoView({ behavior: 'smooth' })
             }
-            className="mt-16 inline-flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-[#BDBDBD] transition-colors hover:text-white"
+            className="mt-10 inline-flex min-h-[44px] flex-col items-center justify-center gap-1.5 px-4 text-[10px] uppercase tracking-[0.26em] text-[#BDBDBD] transition-colors hover:text-white sm:mt-16 sm:gap-2"
           >
             <span>Cuộn xuống</span>
             <ChevronDown className="h-4 w-4 animate-bounce" />
@@ -343,10 +344,10 @@ export function HomePage() {
       {/* 3. RESTORED PRODUCT CATEGORIES SHOWCASE (POD / JUICE / OCC & PHỤ KIỆN) */}
       <section
         id="khu-vuc-catalog"
-        className="scroll-mt-24 border-t border-[#222222] bg-[#111111] py-20 lg:py-28"
+        className="scroll-mt-24 border-t border-[#222222] bg-[#111111] py-14 sm:py-20 lg:py-28"
       >
         <div className="editorial-container">
-          <div className="space-y-20">
+          <div className="space-y-14 sm:space-y-20">
             {HOME_CATALOG_SECTIONS.map((category) => {
               const meta = CATEGORY_META[category];
               const categoryItems = archiveItems.filter((item) => item.category === category);
@@ -355,13 +356,13 @@ export function HomePage() {
               return (
                 <div key={category}>
                   {/* Category Header + Decorative Silver Divider */}
-                  <Reveal className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <Reveal className="mb-5 flex flex-col gap-3.5 sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <div className="flex-1">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
                         <span className="tabular-nums text-[11px] font-semibold tracking-[0.22em] text-[#BDBDBD]">
                           {meta.index}
                         </span>
-                        <h2 className="text-2xl font-light tracking-[0.14em] text-white sm:text-3xl">
+                        <h2 className="text-[22px] font-light tracking-[0.12em] text-white sm:text-3xl sm:tracking-[0.14em]">
                           {meta.title}
                         </h2>
                         <span className="hidden h-px flex-1 bg-gradient-to-r from-[#BDBDBD]/70 via-[#BDBDBD]/25 to-transparent sm:block" />
@@ -370,7 +371,7 @@ export function HomePage() {
 
                     <Link
                       to={`/thu-vien?category=${encodeURIComponent(category)}`}
-                      className="group inline-flex shrink-0 items-center gap-2 border border-[#BDBDBD]/40 bg-[#000000] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#000000]"
+                      className="group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start border border-[#BDBDBD]/40 bg-[#000000] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#000000] sm:self-auto sm:px-5 sm:tracking-[0.18em]"
                     >
                       <span>Xem thêm {meta.title}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -378,16 +379,16 @@ export function HomePage() {
                   </Reveal>
 
                   {/* Silver decorative line visible on mobile too */}
-                  <div className="mb-6 h-px w-full bg-gradient-to-r from-[#BDBDBD]/60 via-[#222222] to-transparent sm:hidden" />
+                  <div className="mb-4 h-px w-full bg-gradient-to-r from-[#BDBDBD]/60 via-[#222222] to-transparent sm:mb-6 sm:hidden" />
 
-                  {/* Responsive Grid: Desktop 5 cols / Laptop 4 cols / Tablet 3 cols / Mobile 2 cols */}
-                  <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {/* Responsive Grid: Mobile 2 cols / Tablet 3 cols / Laptop 4 cols / Desktop 5 cols */}
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {featuredFive.map((item, idx) => (
                       <Reveal
                         key={item.id}
-                        delay={Math.min(idx * 0.05, 0.2)}
-                        y={18}
-                        className="h-full"
+                        delay={Math.min(idx * 0.04, 0.16)}
+                        y={14}
+                        className="h-full min-w-0"
                       >
                         <CatalogCard item={item} />
                       </Reveal>
@@ -403,7 +404,7 @@ export function HomePage() {
       {/* 4. SECTION 04 — GIỚI THIỆU THƯƠNG HIỆU */}
       <section
         id="gioi-thieu-thuong-hieu"
-        className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-24 lg:py-32"
+        className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
       >
         <div className="editorial-container grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-7">
@@ -485,7 +486,7 @@ export function HomePage() {
       </section>
 
       {/* 4. SECTION 05 — CHÍNH SÁCH & DỊCH VỤ */}
-      <section className="border-t border-[#292929] bg-[#050505] py-24 lg:py-32">
+      <section className="border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32">
         <div className="editorial-container">
           <Reveal className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
@@ -530,7 +531,7 @@ export function HomePage() {
                           type="button"
                           onClick={() => togglePolicyItem(key)}
                           aria-expanded={isOpen}
-                          className="flex w-full items-start justify-between gap-4 text-left md:cursor-default"
+                          className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left md:min-h-0 md:cursor-default md:items-start"
                         >
                           <div className="flex items-baseline gap-3.5">
                             <span className="tabular-nums shrink-0 text-[12px] font-semibold tracking-[0.18em] text-[#A0A0A0]">
@@ -605,7 +606,7 @@ export function HomePage() {
                           type="button"
                           onClick={() => togglePolicyItem(key)}
                           aria-expanded={isOpen}
-                          className="flex w-full items-start justify-between gap-4 text-left md:cursor-default"
+                          className="flex min-h-[44px] w-full items-center justify-between gap-4 text-left md:min-h-0 md:cursor-default md:items-start"
                         >
                           <div className="flex items-baseline gap-3.5">
                             <span className="tabular-nums shrink-0 text-[12px] font-semibold tracking-[0.18em] text-[#A0A0A0]">
@@ -655,7 +656,7 @@ export function HomePage() {
       {/* 5. SECTION 06 — EVENT TẾT 2027 */}
       <section
         id="uu-dai"
-        className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-24 lg:py-32"
+        className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
       >
         <div className="editorial-container">
           <Reveal>
@@ -695,19 +696,19 @@ export function HomePage() {
                 className="pointer-events-none absolute inset-x-0 top-[48vw] h-16 bg-gradient-to-b from-transparent to-[#000000] lg:hidden"
               />
 
-              <div className="relative z-10 flex h-full items-center justify-center px-5 pb-10 pt-36 sm:px-14 sm:pt-44 lg:px-44 lg:py-8">
+              <div className="relative z-10 flex h-full items-center justify-center px-3.5 pb-8 pt-[38vw] sm:px-14 sm:pb-10 sm:pt-44 lg:px-44 lg:py-8">
                 <div className="mx-auto flex w-full max-w-[580px] flex-col items-center text-center font-tet-sans">
-                  <p className="font-tet-serif text-3xl font-medium uppercase tracking-[0.16em] text-[#F5D08A] drop-shadow-[0_2px_18px_rgba(229,184,105,0.3)] sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
+                  <p className="font-tet-serif text-[26px] font-medium uppercase tracking-[0.12em] text-[#F5D08A] drop-shadow-[0_2px_18px_rgba(229,184,105,0.3)] sm:text-4xl sm:tracking-[0.16em] lg:text-[42px] lg:leading-[1.1]">
                     EVENT TẾT 2027
                   </p>
 
-                  <p className="mt-2 font-tet-serif text-lg italic tracking-[0.02em] text-[#F7F0E1] sm:text-xl lg:text-[21px]">
+                  <p className="mt-2 font-tet-serif text-base italic tracking-[0.02em] text-[#F7F0E1] sm:text-xl lg:text-[21px]">
                     Tri ân khách hàng
                   </p>
 
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#E5B869]/45 bg-[#050505]/75 px-4 py-1 backdrop-blur-sm sm:px-5 sm:py-1.5">
+                  <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#E5B869]/45 bg-[#050505]/75 px-3.5 py-1.5 text-center backdrop-blur-sm sm:px-5">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5B869]" />
-                    <span className="whitespace-nowrap text-[11px] font-medium tracking-[0.03em] text-[#F5D08A] sm:text-[12.5px]">
+                    <span className="text-[11px] font-medium tracking-[0.02em] text-[#F5D08A] sm:whitespace-nowrap sm:text-[12.5px] sm:tracking-[0.03em]">
                       Thời gian: 01/01/2027 – Hết Tết Âm Lịch
                     </span>
                   </div>
@@ -756,7 +757,7 @@ export function HomePage() {
 
                   <Link
                     to="/lien-he"
-                    className="group mt-4 inline-flex items-center gap-2.5 border border-[#E5B869] bg-[#E5B869] px-7 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#050505] transition-colors duration-200 hover:bg-transparent hover:text-[#F5D08A]"
+                    className="group mt-4 inline-flex min-h-[44px] items-center gap-2.5 border border-[#E5B869] bg-[#E5B869] px-7 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#050505] transition-colors duration-200 hover:bg-transparent hover:text-[#F5D08A]"
                   >
                     <span>LIÊN HỆ</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />

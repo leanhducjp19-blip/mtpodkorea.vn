@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface BrandCarouselSlide {
@@ -14,7 +14,7 @@ interface BrandImageCarouselProps {
   captionRight?: string;
 }
 
-const SWIPE_THRESHOLD_PX = 40;
+import { useSwipeGesture } from '../../hooks/useSwipeGesture';
 
 /**
  * Bộ chuyển ảnh tối giản phong cách Black & White Luxury cho mục "Giới thiệu thương hiệu":
@@ -31,8 +31,6 @@ export function BrandImageCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [shouldPreload, setShouldPreload] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const touchStartXRef = useRef<number | null>(null);
-  const touchStartYRef = useRef<number | null>(null);
 
   const total = slides.length;
 
@@ -63,8 +61,6 @@ export function BrandImageCarousel({
     });
   }, [shouldPreload, slides]);
 
-  if (total === 0) return null;
-
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
@@ -73,32 +69,12 @@ export function BrandImageCarousel({
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    const touch = e.touches[0];
-    if (!touch) return;
-    touchStartXRef.current = touch.clientX;
-    touchStartYRef.current = touch.clientY;
-  };
+  const { onTouchStart: handleTouchStart, onTouchEnd: handleTouchEnd } = useSwipeGesture({
+    onSwipeLeft: goNext,
+    onSwipeRight: goPrev,
+  });
 
-  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
-    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
-    const touch = e.changedTouches[0];
-    if (!touch) return;
-
-    const deltaX = touch.clientX - touchStartXRef.current;
-    const deltaY = touch.clientY - touchStartYRef.current;
-    touchStartXRef.current = null;
-    touchStartYRef.current = null;
-
-    // Only switch slides on intentional horizontal swipe so vertical scrolling stays smooth
-    if (Math.abs(deltaX) >= SWIPE_THRESHOLD_PX && Math.abs(deltaX) > Math.abs(deltaY)) {
-      if (deltaX < 0) {
-        goNext();
-      } else {
-        goPrev();
-      }
-    }
-  };
+  if (total === 0) return null;
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowLeft') {
@@ -145,35 +121,39 @@ export function BrandImageCarousel({
           );
         })}
 
-        {/* Left Arrow */}
+        {/* Left Arrow (44x44px hit target, compact visual circle) */}
         {total > 1 && (
           <button
             type="button"
             onClick={goPrev}
             aria-label="Ảnh trước"
-            className="absolute left-2 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#000000]/65 text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-[#000000]/90 active:scale-95 sm:left-2.5 sm:h-9 sm:w-9"
+            className="group absolute left-1 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus:outline-none focus-visible:ring-1 focus-visible:ring-white sm:left-2"
           >
-            <ChevronLeft className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#000000]/70 text-white backdrop-blur-sm transition-colors duration-200 group-hover:border-white group-hover:bg-[#000000]/90 group-active:scale-95 sm:h-9 sm:w-9">
+              <ChevronLeft className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            </span>
           </button>
         )}
 
-        {/* Right Arrow */}
+        {/* Right Arrow (44x44px hit target, compact visual circle) */}
         {total > 1 && (
           <button
             type="button"
             onClick={goNext}
             aria-label="Ảnh tiếp theo"
-            className="absolute right-2 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#000000]/65 text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-[#000000]/90 active:scale-95 sm:right-2.5 sm:h-9 sm:w-9"
+            className="group absolute right-1 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus:outline-none focus-visible:ring-1 focus-visible:ring-white sm:right-2"
           >
-            <ChevronRight className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#000000]/70 text-white backdrop-blur-sm transition-colors duration-200 group-hover:border-white group-hover:bg-[#000000]/90 group-active:scale-95 sm:h-9 sm:w-9">
+              <ChevronRight className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            </span>
           </button>
         )}
       </div>
 
-      {/* 3 Indicator Dots placed cleanly above the footer caption (never covers image content) */}
+      {/* 3 Indicator Dots placed cleanly above the footer caption (generous touch area) */}
       {total > 1 && (
         <div
-          className="flex items-center justify-center gap-2.5 border-t border-[#1E1E1E] bg-[#0A0A0A] py-2.5"
+          className="flex items-center justify-center border-t border-[#1E1E1E] bg-[#0A0A0A] py-0.5 sm:py-1.5"
           aria-label="Chọn ảnh"
         >
           {slides.map((slide, idx) => {
@@ -185,12 +165,16 @@ export function BrandImageCarousel({
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Chuyển đến ảnh ${idx + 1} trên ${total}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  isActive
-                    ? 'w-5 bg-white'
-                    : 'w-2 bg-white/30 hover:bg-white/65'
-                }`}
-              />
+                className="inline-flex h-9 items-center justify-center px-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60 sm:h-7"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'w-5 bg-white'
+                      : 'w-2 bg-white/30 hover:bg-white/65'
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

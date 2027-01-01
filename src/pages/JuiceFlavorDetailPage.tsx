@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { getBrandCollectionBySlug } from '../data/flavors';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { FlavorCard } from '../components/ui/FlavorCard';
 import { RatingStars } from '../components/ui/RatingStars';
 import { DetailLightbox } from '../components/ui/DetailLightbox';
@@ -64,6 +65,19 @@ export function JuiceFlavorDetailPage() {
   const hasMultipleImages = images.length > 1;
   const safeImageIdx = activeImageIdx < images.length ? activeImageIdx : 0;
 
+  const stageSwipe = useSwipeGesture({
+    onSwipeLeft: () => {
+      if (hasMultipleImages) {
+        setActiveImageIdx((prev) => (prev + 1) % images.length);
+      }
+    },
+    onSwipeRight: () => {
+      if (hasMultipleImages) {
+        setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length);
+      }
+    },
+  });
+
   const highlightStats: { label: string; value: string }[] = [];
   if (volume) highlightStats.push({ label: 'Dung tích', value: volume });
   if (nicotine) highlightStats.push({ label: 'Nicotine', value: nicotine });
@@ -75,13 +89,13 @@ export function JuiceFlavorDetailPage() {
   const related = brand.flavors.filter((entry) => entry.id !== flavor.id).slice(0, 5);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#000000] pb-24 pt-28 text-white sm:pt-32">
+    <div className="min-h-screen overflow-x-clip bg-[#000000] pb-20 pt-[calc(5.25rem+env(safe-area-inset-top))] text-white sm:pb-24 sm:pt-32">
       <div className="editorial-container">
         {/* Top Navigation Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1D1D20] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D1D20] pb-4 sm:gap-4 sm:pb-5">
           <Link
             to={`/juice/${encodeURIComponent(brand.slug)}`}
-            className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#BDBDBD] transition-colors hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BDBDBD] transition-colors hover:text-white sm:min-h-0 sm:tracking-[0.18em]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại bộ sưu tập {brand.brandName}</span>
@@ -107,7 +121,10 @@ export function JuiceFlavorDetailPage() {
         <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Left: Product Image Stage + Optional Thumbnail Strip */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="product-image-frame aspect-square w-full border border-[#1E1E22] bg-[#0A0A0C]">
+            <div
+              {...(hasMultipleImages ? stageSwipe : {})}
+              className="product-image-frame aspect-square w-full touch-pan-y select-none border border-[#1E1E22] bg-[#0A0A0C]"
+            >
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
@@ -118,6 +135,7 @@ export function JuiceFlavorDetailPage() {
                   src={images[safeImageIdx] ?? flavor.image}
                   alt={`${brandLabel} — ${flavor.name}`}
                   decoding="async"
+                  draggable={false}
                   className="product-image-fit"
                 />
               </button>
@@ -130,7 +148,7 @@ export function JuiceFlavorDetailPage() {
                       setActiveImageIdx((prev) => (prev - 1 + images.length) % images.length)
                     }
                     aria-label="Ảnh trước"
-                    className="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90"
+                    className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90 active:scale-95 sm:left-3 sm:h-10 sm:w-10"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -138,7 +156,7 @@ export function JuiceFlavorDetailPage() {
                     type="button"
                     onClick={() => setActiveImageIdx((prev) => (prev + 1) % images.length)}
                     aria-label="Ảnh tiếp theo"
-                    className="absolute right-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90"
+                    className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-black/90 active:scale-95 sm:right-3 sm:h-10 sm:w-10"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -248,40 +266,40 @@ export function JuiceFlavorDetailPage() {
                 Thông tin sản phẩm
               </h2>
               <dl className="mt-4 divide-y divide-[#1D1D20] border-y border-[#1D1D20]">
-                <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                   <dt className="shrink-0 text-[#8E8E93]">Thương hiệu</dt>
-                  <dd className="text-right font-light text-white">{brandLabel}</dd>
+                  <dd className="min-w-0 break-words font-light text-white sm:text-right">{brandLabel}</dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                   <dt className="shrink-0 text-[#8E8E93]">Hương vị</dt>
-                  <dd className="text-right font-light text-white">{flavor.name}</dd>
+                  <dd className="min-w-0 break-words font-light text-white sm:text-right">{flavor.name}</dd>
                 </div>
                 {flavor.englishName && (
-                  <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Tên tiếng Anh</dt>
-                    <dd className="text-right font-light text-white">{flavor.englishName}</dd>
+                    <dd className="min-w-0 break-words font-light text-white sm:text-right">{flavor.englishName}</dd>
                   </div>
                 )}
                 {volume && (
-                  <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Dung tích</dt>
-                    <dd className="tabular-nums text-right font-light text-white">{volume}</dd>
+                    <dd className="tabular-nums min-w-0 break-words font-light text-white sm:text-right">{volume}</dd>
                   </div>
                 )}
                 {nicotine && (
-                  <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Nồng độ nicotine</dt>
-                    <dd className="tabular-nums text-right font-light text-white">{nicotine}</dd>
+                    <dd className="tabular-nums min-w-0 break-words font-light text-white sm:text-right">{nicotine}</dd>
                   </div>
                 )}
                 {ratio && (
-                  <div className="flex items-baseline justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex flex-col gap-0.5 py-3 text-[13.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Tỷ lệ VG/PG</dt>
-                    <dd className="tabular-nums text-right font-light text-white">{ratio}</dd>
+                    <dd className="tabular-nums min-w-0 break-words font-light text-white sm:text-right">{ratio}</dd>
                   </div>
                 )}
                 {typeof cooling === 'number' && (
-                  <div className="flex items-center justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex items-center justify-between gap-4 py-3 text-[13.5px] sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Độ lạnh</dt>
                     <dd className="text-right">
                       <RatingStars value={cooling} size="md" tone="dark" label="Độ lạnh" />
@@ -289,7 +307,7 @@ export function JuiceFlavorDetailPage() {
                   </div>
                 )}
                 {typeof sweetness === 'number' && (
-                  <div className="flex items-center justify-between gap-6 py-3.5 text-[14px]">
+                  <div className="flex items-center justify-between gap-4 py-3 text-[13.5px] sm:gap-6 sm:py-3.5 sm:text-[14px]">
                     <dt className="shrink-0 text-[#8E8E93]">Độ ngọt</dt>
                     <dd className="text-right">
                       <RatingStars value={sweetness} size="md" tone="dark" label="Độ ngọt" />
@@ -369,7 +387,7 @@ export function JuiceFlavorDetailPage() {
               </Link>
             </div>
 
-            <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-[15px] sm:gap-y-[18px] md:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-6 grid grid-cols-2 gap-x-2.5 gap-y-3 sm:mt-7 sm:gap-x-[15px] sm:gap-y-[18px] md:grid-cols-3 lg:grid-cols-5">
               {related.map((rel) => (
                 <div key={rel.id} className="h-full min-w-0">
                   <FlavorCard brand={brand} flavor={rel} />

@@ -34,19 +34,19 @@ export function PodModelCard({ brand, model }: PodModelCardProps) {
       </div>
 
       {/* Thông tin mẫu nền trắng */}
-      <div className="flex flex-1 flex-col bg-white px-3 pb-3 pt-2.5 sm:px-3.5 sm:pb-3.5 sm:pt-3">
-        <div className="flex items-center justify-between gap-2 text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-[#78787F]">
+      <div className="flex min-w-0 flex-1 flex-col bg-white px-2.5 pb-2.5 pt-2 sm:px-3.5 sm:pb-3.5 sm:pt-3">
+        <div className="flex items-center justify-between gap-1.5 text-[9.5px] font-medium uppercase leading-none tracking-[0.06em] text-[#78787F] sm:gap-2 sm:text-[10px] sm:tracking-[0.08em]">
           <span className="truncate">{manufacturer}</span>
           <span className="tabular-nums shrink-0 text-[#9A9AA2]">{model.code}</span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 min-h-[2.45em] break-words text-[13.5px] font-bold leading-[1.24] tracking-[-0.015em] text-[#050505] sm:text-[14.5px]">
+        <h3 className="mt-1.5 line-clamp-2 min-h-[2.45em] break-words text-[13px] font-bold leading-[1.24] tracking-[-0.015em] text-[#050505] sm:text-[14.5px]">
           {model.name}
         </h3>
 
-        <div className="mt-auto pt-3">
-          <div className="flex items-center justify-between gap-2 border-t border-[#E0E0E5] pt-2.5">
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#111111] transition-colors group-hover:text-[#55555A] sm:text-[11px]">
+        <div className="mt-auto pt-2.5 sm:pt-3">
+          <div className="flex items-center justify-between gap-1.5 border-t border-[#E0E0E5] pt-2 sm:gap-2 sm:pt-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#111111] transition-colors group-hover:text-[#55555A] sm:text-[11px] sm:tracking-[0.12em]">
               Xem chi tiết
             </span>
             <ArrowUpRight
