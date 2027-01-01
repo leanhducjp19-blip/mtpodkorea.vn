@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -7,6 +7,8 @@ import { BackToTop } from '../ui/BackToTop';
 import { FloatingContactButtons } from '../ui/FloatingContactButtons';
 
 export function Layout({ children }: { children: ReactNode }) {
+  const [contactMenuOpen, setContactMenuOpen] = useState(false);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative flex min-h-[100dvh] flex-col bg-obsidian text-white">
@@ -15,8 +17,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <SearchOverlay />
-        <FloatingContactButtons />
-        <BackToTop />
+        <FloatingContactButtons open={contactMenuOpen} onOpenChange={setContactMenuOpen} />
+        <BackToTop hidden={contactMenuOpen} />
       </div>
     </MotionConfig>
   );
