@@ -401,7 +401,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. SECTION 06 — EVENT TẾT 2027 */}
+      {/* 4. SECTION 04 — EVENT TẾT 2027 */}
       <section
         id="uu-dai"
         className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
@@ -410,7 +410,7 @@ export function HomePage() {
           <Reveal>
             <div className="mb-10 max-w-2xl">
               <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
-                <span className="tabular-nums text-[#E5B869]/80">06</span>
+                <span className="tabular-nums text-[#E5B869]/80">04</span>
                 <span className="h-px w-6 bg-[#E5B869]/35" />
                 <span>SỰ KIỆN ĐẶC BIỆT • TẾT 2027</span>
               </div>
@@ -544,7 +544,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION 05 — CHÍNH SÁCH & DỊCH VỤ */}
+      {/* 5. SECTION 05 — CHÍNH SÁCH & DỊCH VỤ */}
       <section className="border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32">
         <div className="editorial-container">
           <Reveal className="max-w-3xl">
@@ -712,7 +712,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION 04 — GIỚI THIỆU THƯƠNG HIỆU */}
+      {/* 6. SECTION 06 — GIỚI THIỆU THƯƠNG HIỆU */}
       <section
         id="gioi-thieu-thuong-hieu"
         className="scroll-mt-24 border-t border-[#292929] bg-[#050505] py-16 sm:py-24 lg:py-32"
@@ -721,7 +721,7 @@ export function HomePage() {
           <div className="lg:col-span-7">
             <Reveal>
               <div className="mb-5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A0A0A0]">
-                <span className="tabular-nums text-white/60">04</span>
+                <span className="tabular-nums text-white/60">06</span>
                 <span className="h-px w-6 bg-[#292929]" />
                 <span>GIỚI THIỆU THƯƠNG HIỆU</span>
               </div>
